@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate interactive quizzes from any Wikipedia topic using AI." />
+  <title>Wikipedia Deep-Dive Quiz AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+
+  <main class="app-shell">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Wikipedia Deep-Dive Quiz home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Deep<span>Dive</span></span>
+      </a>
+      <span class="status-pill"><span></span> AI learning studio</span>
+    </nav>
+
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <p class="eyebrow">AI-POWERED KNOWLEDGE EXPLORER</p>
+      <h1 id="page-title">Wikipedia <span>Deep-Dive Quiz</span></h1>
+      <p class="hero-copy">Turn any Wikipedia topic into an interactive AI-generated quiz.</p>
+
+      <div class="topic-card glass-card" id="topic-section">
+        <label for="topic-input">What would you like to explore?</label>
+        <div class="input-row">
+          <input id="topic-input" type="text" placeholder="Enter any topic (Example: Artificial Intelligence)" autocomplete="off" />
+          <button id="generate-button" class="primary-button" type="button">
+            <span>Generate Quiz</span><span class="button-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="input-hint">Powered by Wikipedia knowledge and generative AI.</p>
+        <p class="message" id="message" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="feature-row" aria-label="Application features">
+        <div><span aria-hidden="true">◈</span> Topic-tailored questions</div>
+        <div><span aria-hidden="true">◌</span> Instant explanations</div>
+        <div><span aria-hidden="true">↗</span> Learn by exploring</div>
+      </div>
+    </section>
+
+    <section class="quiz-section hidden" id="quiz-section" aria-live="polite" aria-labelledby="quiz-heading">
+      <article class="quiz-card glass-card">
+        <div class="quiz-meta">
+          <p id="quiz-topic" class="eyebrow">YOUR DEEP DIVE</p>
+          <p id="question-count">Question 1/5</p>
+        </div>
+        <div class="progress-track" aria-label="Quiz progress"><div id="progress-bar"></div></div>
+        <h2 id="quiz-heading"></h2>
+        <div class="options" id="options" role="group" aria-label="Answer options"></div>
+        <p class="explanation hidden" id="explanation"></p>
+        <div class="quiz-navigation">
+          <button id="previous-button" class="secondary-button" type="button">← Previous</button>
+          <button id="next-button" class="primary-button" type="button">Next <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="result-section hidden" id="result-section" aria-labelledby="result-heading">
+      <article class="result-card glass-card">
+        <p class="eyebrow">QUIZ COMPLETE</p>
+        <div class="result-icon" aria-hidden="true">✦</div>
+        <h2 id="result-heading">Your Result</h2>
+        <p class="score-main" id="score-main">0/0 Correct</p>
+        <div class="score-ring"><span id="score-percentage">0%</span><small>score</small></div>
+        <div class="result-stats">
+          <div><strong id="correct-count">0</strong><span>Correct</span></div>
+          <div><strong id="wrong-count">0</strong><span>Incorrect</span></div>
+        </div>
+        <button id="retry-button" class="primary-button" type="button">Try Another Topic <span aria-hidden="true">→</span></button>
+      </article>
+    </section>
+  </main>
+
+  <div class="loading-overlay hidden" id="loading-overlay" role="status" aria-live="assertive" aria-label="Generating quiz">
+    <div class="loading-card glass-card"><div class="spinner" aria-hidden="true"></div><p>Generating your AI quiz...</p><span>Reading, thinking, and crafting questions</span></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
